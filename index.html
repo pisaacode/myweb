@@ -1,311 +1,221 @@
-<html lang="en"><head>
-    <link rel="icon" type="image/png" href="/static/img/favicon.ico">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Isaac Parra</title>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isaac Parra · Software Engineer</title>
+<meta name="description" content="Isaac Parra, Senior Software Engineer en Santiago, Chile. Backend y plataforma con Go, AWS y Kubernetes.">
+<meta property="og:title" content="Isaac Parra · Software Engineer">
+<meta property="og:description" content="Backend y plataformas en Kubernetes y AWS. Santiago, Chile.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://isaacparra.com">
+<link rel="icon" href="static/img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#eef1f4; --surface:#fff; --ink:#14202b; --muted:#56636f; --line:#d3dae1;
+  --accent:#0b5fa5; --chip:#e3ecf5;
+  --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f161d; --surface:#17212b; --ink:#e8eef4; --muted:#9aa8b5; --line:#2a3744;
+    --accent:#6db3ef; --chip:#1f2f3f;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f161d; --surface:#17212b; --ink:#e8eef4; --muted:#9aa8b5; --line:#2a3744;
+  --accent:#6db3ef; --chip:#1f2f3f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+main{max-width:52rem;margin:0 auto;padding:clamp(1.5rem,5vw,4rem) 1.25rem 3rem}
 
+/* Hero: the name is the one loud element */
+.hero{display:flex;gap:1.5rem;align-items:center;margin-bottom:3rem}
+.hero img{width:104px;height:104px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--surface)}
+h1{margin:0;font-size:clamp(2.6rem,9vw,4.75rem);line-height:1;font-weight:600;letter-spacing:-.035em}
+.role{margin:.6rem 0 0;font-size:1.15rem;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-top:1rem;padding:0;list-style:none}
+.links a{display:inline-flex;align-items:center;gap:.4rem;font-weight:600;text-decoration:none}
+.links a:hover{text-decoration:underline}
+.links svg{width:1.1rem;height:1.1rem;fill:currentColor}
 
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-    <link rel="stylesheet" href="/static/css/style.css?id=8">
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css" integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
-    <link href="https://fonts.googleapis.com/css?family=Roboto:400,500&amp;display=swap" rel="stylesheet">
+section{margin-top:3rem}
+h2{margin:0 0 1.25rem;font-size:1.35rem;font-weight:600;letter-spacing:-.01em}
+p{margin:0 0 1rem;max-width:68ch}
+.summary{font-size:1.1rem}
 
+/* Experience is chronological, so a timeline carries real information */
+.timeline{list-style:none;margin:0;padding:0 0 0 1.5rem;border-left:2px solid var(--line)}
+.job{position:relative;padding-bottom:2rem}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:calc(-1.5rem - 7px);top:.5rem;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.job.current::before{background:var(--accent)}
+.job h3{margin:0;font-size:1.1rem;font-weight:600}
+.job .where{color:var(--muted)}
+.job .when{display:block;font-size:.9rem;color:var(--muted);margin:.15rem 0 .6rem}
+.job ul{margin:0;padding-left:1.1rem}
+.job li{margin-bottom:.4rem;max-width:68ch}
+.job li::marker{color:var(--line)}
+.earlier{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem 1.25rem;margin-top:.5rem}
+.earlier h3{font-size:1rem}
+.earlier dl{display:grid;grid-template-columns:7.5rem 1fr;gap:.35rem 1rem;margin:.75rem 0 0}
+.earlier dt{color:var(--muted);font-size:.9rem}
+.earlier dd{margin:0}
+
+/* Stack */
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem 2rem}
+.stack h3{margin:0 0 .5rem;font-size:.95rem;font-weight:600;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.chips li{background:var(--chip);padding:.15rem .65rem;border-radius:999px;font-size:.92rem}
+
+.edu{padding:0;list-style:none;margin:0}
+.edu li{margin-bottom:1.1rem}
+.edu strong{display:block}
+.edu span{color:var(--muted);font-size:.95rem}
+
+footer{max-width:52rem;margin:0 auto;padding:1.5rem 1.25rem 2.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+
+@media (max-width:30rem){
+  .hero{flex-direction:column;align-items:flex-start}
+  .earlier dl{grid-template-columns:1fr}
+  .earlier dd{margin-bottom:.5rem}
+}
+@media print{
+  :root{--bg:#fff;--surface:#fff;--ink:#000;--muted:#444;--line:#bbb;--accent:#000;--chip:#eee}
+  main{padding:0}
+  section{break-inside:avoid-page}
+  .hero img{display:none}
+  a{text-decoration:none}
+}
+</style>
 </head>
-<body cz-shortcut-listen="true">
-
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-4 col-md-12 pi">
-                <div class="card">
-                    <div class="row text-center justify-content-center p-5 gradiante m-0">
-                        <div class="profile">
-                            <img class="card-img-top" src="/static/img/yo2.jpeg" alt="Card image cap">
-                        </div>
-                    </div>
-                    <div class="card-body blue">
-                      <h4 class="card-title">Isaac Parra<p>Ing. Informatica</p></h4>
-                      <a href="https://github.com/pisaacode" target="_blank" class="btn-git"><i class="fab fa-github pr-1 text-dark"></i> </a>
-                      <a href="https://www.linkedin.com/in/isaac-parra-2975026a/" target="_blank" class="btn-git"><i class="fab fa-linkedin pr-1 text-dark"></i> </a>
-                      <hr class="mt-0" style="color: #0056b2;">
-                      <h5 class="card-title">Extracto</h5>
-                      <p class="card-text">Soy un Ingeniero Informático con un perfil full stack en desarrollo web, he trabajado con diferentes lenguajes
-                           y frameworks entre los que puedo mencionar, Django, Python, BackBone, Swift, Javascript, PHP, Phonegap /Cordova, APEX/Oracle y PL/SQL.</p>
-                    </div>
-                    <ul class="list-group list-group-flush blue">
-                      <li class="list-group-item">
-                        <div class="row">
-                            <div class="col-2"><i class="fas fa-envelope"></i></div>
-                            <div class="col-10"><p></p> </div>
-                        </div>
-                      </li>
-                      <li class="list-group-item">
-                            <div class="row">
-                                <div class="col-2"><i class="fas fa-home"></i></div>
-                                <div class="col-10"><p>Santiago, Chile</p></div>
-                            </div>
-                        </li>
-                        <li class="list-group-item">
-                            <div class="row">
-                                <div class="col-2"><i class="fas fa-calendar"></i></div>
-                                <div class="col-10">
-                                    <h3 class="pb-3">Skill Profesional</h3>
-                                    <span>Python</span>
-                                    <div class="progress" style="height: 2px;">
-                                        <div class="progress-bar" role="progressbar" style="width: 75%;" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-                                    </div>
-                                    <span>Django</span>
-                                    <div class="progress" style="height: 2px;">
-                                        <div class="progress-bar" role="progressbar" style="width: 75%;" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-                                    </div>
-                                    <span>Swift</span>
-                                    <div class="progress" style="height: 2px;">
-                                        <div class="progress-bar" role="progressbar" style="width: 65%;" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
-                                    </div>
-                                    <span>Javascript</span>
-                                    <div class="progress" style="height: 2px;">
-                                        <div class="progress-bar" role="progressbar" style="width: 65%;" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
-                                    </div>
-                                    <span>React</span>
-                                    <div class="progress" style="height: 2px;">
-                                        <div class="progress-bar" role="progressbar" style="width: 40%;" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
-                                    </div>
-                                    <span>Angular</span>
-                                    <div class="progress" style="height: 2px;">
-                                        <div class="progress-bar" role="progressbar" style="width: 35%;" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"></div>
-                                    </div>
-                                    <span>Backbone</span>
-                                    <div class="progress" style="height: 2px;">
-                                        <div class="progress-bar" role="progressbar" style="width: 40%;" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
-                                    </div>
-                                    <span>PHP/codeigniter</span>
-                                    <div class="progress" style="height: 2px;">
-                                        <div class="progress-bar" role="progressbar" style="width: 45%;" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"></div>
-                                    </div>
-                                    <span>MySql</span>
-                                    <div class="progress" style="height: 2px;">
-                                        <div class="progress-bar" role="progressbar" style="width: 70%;" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-                                    </div>
-                                    <span>PostgreSql</span>
-                                    <div class="progress" style="height: 2px;">
-                                        <div class="progress-bar" role="progressbar" style="width: 65%;" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
-                                    </div>
-                                    <span>Html/Css</span>
-                                    <div class="progress" style="height: 2px;">
-                                        <div class="progress-bar" role="progressbar" style="width: 75%;" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-                                    </div>
-                                    <span>AWS</span>
-                                    <div class="progress" style="height: 2px;">
-                                        <div class="progress-bar" role="progressbar" style="width: 55%;" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div>
-                                    </div>
-                                    <span>Docker</span>
-                                    <div class="progress" style="height: 2px;">
-                                        <div class="progress-bar" role="progressbar" style="width: 45%;" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
-                                    </div>
-                                    <span>Git</span>
-                                    <div class="progress" style="height: 2px;">
-                                        <div class="progress-bar" role="progressbar" style="width: 75%;" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </li>
-                        <li class="list-group-item">
-                            <div class="row">
-                                <div class="col-2"><i class="fas fa-language"></i></div>
-                                <div class="col-10">
-                                    <h3>Idiomas</h3><br>
-                                    <div>Españo (Nativo)</div>
-                                    <div>Ingles (A2, actualmente en curso)</div>
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
-                  </div>
-            </div>
-            <div class="col-lg-8 col-md-12 pb-5">
-                <div class="row mb-4 lista shadow rounded">
-                    <div class="col-lg-2 col-md-12 text-center p-3">
-                            <i class="fas fa-briefcase fa-3x"></i>
-                    </div>
-                    <div class="col-lg-10 col-md-12">
-                        <h2 class="pt-3 pb-4">Experiencia en Trabajos</h2>
-                        <div class="item">
-                            <h3 class="">Desarrollador Back-End
-                                <span>@Betterfly</span>
-                            </h3>
-                            <span>Abril 2021 - Actual </span>
-                            <p class="">
-                                </p><ul>
-                                    <li>
-                                        Proyecto: Mantención y creación de nuevos modulos en el core.
-                                        <a href="https://gobetterfly.com/en/">www.gobetterfly.com/en/</a> Herramientas y lenguajes: django/python,
-                                        AWS.
-                                    </li>
-                                    <li>Proyecto: Integrante de la celula de integraciones donde desarrollamos las nuevas integraciones con nuevos partners.
-                                    Herramientas y lenguajes: Django/Python, Framework Serveless AWS, Lambda.</li>
-                                </ul>
-                            <p></p>
-                        </div>
-                        <div class="item">
-                            <h3 class="">Desarrollador Full-Stack
-                                <span>@Felices y Forrados</span>
-                            </h3>
-                            <span>ENE 2017 - Marzo 2021 </span>
-                            <p class="">
-                                </p><ul>
-                                    <li>
-                                        Proyecto: Mantenimiento y creacion de nuevos modulos en el sitio
-                                        <a href="https://www.felicesyforrados.cl/">www.felicesyforrados.cl</a> Herramientas y lenguajes: django/python,
-                                        Backbone.
-                                    </li>
-                                    <li>Proyecto: Mantenimiento y creacion de nuevos modulos en el sitio
-                                    <a href="https://www.happyandloaded.cl">www.happyandloaded.cl</a> Herramientas y lenguajes: django/python,
-                                    Backbone</li>
-                                    <li>Proyecto: Aplicación Movil IOS, para felicesy forrados, creacion de api
-                                    para el consumo de los procesos de FelicesyForrados Herramientas y
-                                    lenguajes: Swif, django/python, Django/ RestFramework.</li>
-                                    <li>Proyecto: Creacion y mantenimiento del sitio <a href="https://www.usayuknow.cl/">www.votofeliz.cl/
-                                    www.usayuknow.cl</a> Herramientas y lenguajes: PHP/Codeigniter</li>
-                                    <li>Proyecto: Levantamientos de páginas en serverless con zappa/lambda AWS</li>
-                                    <li>Proyecto: Levantamientos en react de algunos módulos, en la web www.FelicesyForrados.cl</li>
-                                </ul>
-                            <p></p>
-                        </div>
-                        <div class="item">
-                            <h3 class="">Desarrollador Freelance.
-                                <span>@Freelance</span>
-                            </h3>
-                            <span>2016 - 2017</span>
-                            <p class="list-group-item-text">
-                                </p><ul>
-                                    <li>
-                                        Desarrollo de una aplicacion web basada en django/python usando la api de
-                                        twitter para la generacion de reportes para saber tendencias positivas o
-                                        negativas en la redes sociales usando diferentes algoritmos para el analisis de
-                                        los datos
-                                    </li>
-                                    <li>
-                                        Creacion y mantemientos de spider para extraccion de data en diferentes
-                                        lugares de la Web de forma automatizada con python/beuatifulsoup.
-                                    </li>
-                                    <li>
-                                        Desarrollo e implementacion de diferentes modulos para portales en
-                                        Apex/Oracle para diferentes Empresas de seguro
-                                    </li>
-                                </ul>
-                            <p></p>
-                        </div>
-                        <div class="item">
-                            <h3 class="">Lider de equipo – Desarrollador especializado en mineria de datos nivel 2
-                                <span>@Neuvoo.com</span>
-                            </h3>
-                            <span>2015 - 2016 </span>
-                            <p class="list-group-item-text">
-                                </p><ul>
-                                    <li>
-                                        Coordinar y estructurar las actividades del equipo.
-                                    </li>
-                                    <li>
-                                        Incentivar el trabajo en equipo en nuevas formas de afrontar los
-                                        problemas que se presenten.
-                                    </li>
-                                    <li>
-                                        Soporte y entrenamiento a los nuevos integrantes de la empresa.
-                                    </li>
-                                    <li>
-                                        Generación de nuevos algoritmos para optimización de las
-                                        búsquedas. Desarrollo y mantenimientos de nuevos scripts de
-                                        búsquedas desarrollados en JavaScript, casperjs, phantomjs.
-                                    </li>
-                                </ul>
-                            <p></p>
-                        </div>
-                        <div class="item">
-                            <h3 class="">Especialista WEB
-                                <span>@Seguros La Internacional.</span>
-                            </h3>
-                            <span>2015 - 2015 </span>
-                            <p class="list-group-item-text">
-                                </p><ul>
-                                    <li>
-                                        Desarrollo y mantenimiento de los paquetes en PL/SQL y el portal
-                                        INTERFAST(Apex).
-                                    </li>
-                                    <li>
-                                        Creación y manteamiento de la intranet y extranet(Joomla)
-                                    </li>
-                                    <li>
-                                        Soporte y entrenamiento a los nuevos integrantes de la empresa.
-                                    </li>
-                                </ul>
-                            <p></p>
-                        </div>
-                        <div class="item">
-                            <h3 class="">Analista Junior
-                                <span>@GEDICA Facilita Servicios C.A.</span>
-                            </h3>
-                            <span>2013 - 2015 </span>
-                            <p class="list-group-item-text">
-                                </p><ul>
-                                    <li>
-                                        Desarrollo y mantenimiento de paquetería PL/SQL para el control y
-                                        emisión de los procesos relacionados con el seguro(Cotización,
-                                        Emisión, Indicadores de Gestión, Reportes).
-                                    </li>
-                                    <li>
-                                        Desarrollo y manteamiento de diferentes portales(Apex)
-                                        generación de reportes(Jasper), reportes dinámicos (Apex/Jquery)
-                                        y desarrollar la comunicación entre los portales con toda la
-                                        infraestructura de los sistemas Acsel/X y Rector que contenían
-                                        todas las rutinas y procesos para la gestión del seguro.
-                                    </li>
-                                    <li>
-                                        Desarrollo y planificación de “IberoMovil”, aplicación Movil para la
-                                        realización de todos los procesos involucrados en el proceso de
-                                        una cotización desarrollado en Phonegap para seguros Ibero
-                                        Americana.
-                                    </li>
-                                </ul>
-                            <p></p>
-                        </div>
-                    </div>
-                </div>
-                <div class="row lista shadow rounded">
-                        <div class="col-lg-2 col-md-12 text-center p-3">
-                            <i class="fas fa-graduation-cap fa-3x"></i>
-                        </div>
-                        <div class="col-lg-10 col-md-12">
-                            <h2 class="pt-3 pb-4">Estudios y Certificados</h2>
-                            <div class="item">
-                                <h3 class="">Certificado Scrum Foundations Professional Certificate (SFPC)</h3>
-                                <span>2021</span>
-                                <p class=""><a href="https://certificates.easy-lms.com/exam/session/2f8da43a-32eb-41ec-942b-01b8d5026495" target="_blank">Certificado</a></p>
-                            </div>
-                            <div class="item">
-                                <h3 class="">Ingeniero en Informatica
-                                    <span>@UNIVERSIDAD NACIONAL EXPERIMENTAL DEL TÁCHIRA (U.N.E.T)</span>
-                                </h3>
-                                <span>2016 - DEC 2012 </span>
-                                <p class="">Premio IDEAS Mención Honorifica en innovación en diseño y mejoramiento de
-                                        procesos por el SISTEMA DE SEGURIDAD PARA LOS ESTACIONAMIENTOS DE LA UNET
-                                        (SSUNET)</p>
-                            </div>
-                        </div>
-                    </div>
-            </div>
-        </div>
+<body>
+<main>
+  <header class="hero">
+    <img src="static/img/yo2.jpeg" alt="Retrato de Isaac Parra" width="104" height="104">
+    <div>
+      <h1>Isaac Parra</h1>
+      <p class="role">Senior Software Engineer · Backend y Plataforma (Go, AWS, Kubernetes)<br>Santiago, Chile</p>
+      <ul class="links">
+        <li><a href="https://github.com/pisaacode" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/isaac-parra-2975026a/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85V1.15ZM4.94 13.4V6.2H2.55v7.2h2.39ZM3.75 5.2c.83 0 1.35-.55 1.35-1.24-.02-.7-.52-1.24-1.33-1.24-.8 0-1.35.54-1.35 1.24 0 .69.52 1.24 1.31 1.24h.02Zm4.9 8.2V9.38c0-.22.02-.43.08-.58.17-.43.56-.88 1.22-.88.86 0 1.2.66 1.2 1.62v3.86h2.39V9.27c0-2.2-1.17-3.23-2.74-3.23-1.26 0-1.83.7-2.14 1.18v.02h-.02l.02-.02V6.2H6.26c.03.68 0 7.2 0 7.2h2.39Z"/></svg>LinkedIn</a></li>
+      </ul>
     </div>
+  </header>
 
-    <footer class="shadow bg-white p-1">
-            <div class="container">
-                <p class="text-center">
-                    © Isaac Parra | CV. Designed by
-                    <a href="https//:www.isaacparra.com">
-                        <strong>Isaac Parra</strong>
-                    </a>
-                </p>
-            </div>
-        </footer>
+  <section aria-labelledby="resumen">
+    <h2 id="resumen">Perfil profesional</h2>
+    <p class="summary">Ingeniero Informático con más de 12 años de experiencia en desarrollo de software y un perfil híbrido entre full stack y plataforma. Desarrollo aplicaciones web y APIs con Python/Django, Go, Node.js y React, y administro plataformas en AWS con EKS, Kubernetes y Terraform, además de arquitecturas serverless y microservicios. Como Tech Lead lideré la migración de un monolito Django a microservicios, y tengo experiencia formando e integrando a nuevos miembros de equipo.</p>
+  </section>
 
+  <section aria-labelledby="experiencia">
+    <h2 id="experiencia">Experiencia laboral</h2>
+    <ol class="timeline">
+      <li class="job current">
+        <h3>Mercado Libre <span class="where">· Chile</span></h3>
+        <span class="when"><strong>Senior Software Engineer</strong> · Mar 2026 – Actual<br>Software Engineer · Mar 2023 – Mar 2026</span>
+        <ul>
+          <li>Administración de plataformas sobre EKS en AWS para unas 80 aplicaciones y unos 200 pods, cubriendo todo el ciclo de vida: pods, load balancers (ALB), dominios en Route 53, bases de datos RDS PostgreSQL, security groups y demás recursos asociados a EKS.</li>
+          <li>Desarrollo de aplicaciones para el equipo interno que gestionan la mensajería con SQS y SNS, con envío de cerca de 10.000 comunicaciones diarias.</li>
+          <li>Desarrollo de herramientas para generar y gestionar actionables de las aplicaciones internas, que gatillan eventos o ejecuciones automáticas.</li>
+          <li>Herramientas: Go, Node.js y AWS.</li>
+        </ul>
+      </li>
+      <li class="job">
+        <h3>Betterfly <span class="where">· Chile</span></h3>
+        <span class="when"><strong>Desarrollador Back-End → Sr. Backend / Tech Lead</strong> · Abr 2021 – Ene 2023 (Tech Lead desde abril 2022)</span>
+        <ul>
+          <li>Como Tech Lead, diseño de la solución para migrar el sistema de Django a microservicios en AWS.</li>
+          <li>Optimización de los procesos de recolección de información del usuario.</li>
+          <li>Mantención y creación de nuevos módulos del core de la plataforma.</li>
+          <li>Integrante de la célula de integraciones, desarrollando conexiones con nuevos partners.</li>
+          <li>Herramientas: Django, Python, Serverless Framework, AWS.</li>
+        </ul>
+      </li>
+      <li class="job">
+        <h3>Felices y Forrados <span class="where">· Chile</span></h3>
+        <span class="when"><strong>Desarrollador Full Stack</strong> · Oct 2017 – Abr 2021</span>
+        <ul>
+          <li>Mantención y creación de módulos para <a href="https://www.felicesyforrados.cl/" target="_blank" rel="noopener">felicesyforrados.cl</a> y <a href="https://www.happyandloaded.cl" target="_blank" rel="noopener">happyandloaded.cl</a> (Django/Python).</li>
+          <li>Desarrollo de la app móvil iOS (Swift) y de la API que la alimenta (Django REST Framework).</li>
+          <li>Despliegue de sitios serverless con Zappa y AWS Lambda.</li>
+        </ul>
+      </li>
+      <li class="job">
+        <h3>Upwork <span class="where">· Freelance</span></h3>
+        <span class="when"><strong>Desarrollador de software</strong> · Ago 2016 – Dic 2017</span>
+        <ul>
+          <li>Portal web de reportes y tendencias en redes sociales (Twitter) con algoritmos de análisis de datos (Django/Python).</li>
+          <li>Scrapers para extracción automatizada de datos (Python/BeautifulSoup) y módulos para portales de seguros en Oracle Apex y PL/SQL.</li>
+        </ul>
+      </li>
+      <li class="job">
+        <div class="earlier">
+          <h3>Experiencia anterior (2013 – 2016) · Venezuela</h3>
+          <dl>
+            <dt>Abr 2015 – Dic 2016</dt>
+            <dd><strong>Neuvoo</strong>, desarrollador especializado en minería de datos: coordinación del equipo, entrenamiento de nuevos integrantes y algoritmos para optimizar búsquedas (JavaScript, CasperJS, PhantomJS).</dd>
+            <dt>Feb – Abr 2015</dt>
+            <dd><strong>Seguros La Internacional</strong>, analista web: paquetes PL/SQL y portal INTERFAST (Apex).</dd>
+            <dt>Mar 2013 – Feb 2015</dt>
+            <dd><strong>GEDICA</strong>, consultor: portales en Oracle Apex y paquetes PL/SQL para los procesos de seguros, y la app móvil IberoMovil en PhoneGap.</dd>
+          </dl>
+        </div>
+      </li>
+    </ol>
+  </section>
 
-</body></html>
+  <section aria-labelledby="stack">
+    <h2 id="stack">Competencias técnicas</h2>
+    <div class="stack">
+      <div>
+        <h3>Lenguajes</h3>
+        <ul class="chips"><li>Go</li><li>Python</li><li>JavaScript / Node.js</li><li>Swift</li></ul>
+      </div>
+      <div>
+        <h3>Frameworks y librerías</h3>
+        <ul class="chips"><li>Django</li><li>Django REST Framework</li><li>React</li></ul>
+      </div>
+      <div>
+        <h3>Cloud e infraestructura</h3>
+        <ul class="chips"><li>AWS</li><li>EKS</li><li>ALB</li><li>Route 53</li><li>RDS PostgreSQL</li><li>Lambda</li><li>SQS / SNS</li><li>Kubernetes</li><li>Terraform</li><li>Serverless Framework</li></ul>
+      </div>
+      <div>
+        <h3>Metodologías</h3>
+        <ul class="chips"><li>Scrum</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="estudios">
+    <h2 id="estudios">Educación y certificaciones</h2>
+    <ul class="edu">
+      <li>
+        <strong>Ingeniero en Informática</strong>
+        <span>Universidad Nacional Experimental del Táchira (UNET). Premio IDEAS, mención honorífica en innovación en diseño y mejoramiento de procesos, por el sistema de seguridad para los estacionamientos de la UNET (SSUNET).</span>
+      </li>
+      <li>
+        <strong>Scrum Foundations Professional Certificate (SFPC)</strong>
+        <span>2021 · <a href="https://certificates.easy-lms.com/exam/session/2f8da43a-32eb-41ec-942b-01b8d5026495" target="_blank" rel="noopener">Ver certificado</a></span>
+      </li>
+      <li>
+        <strong>AWS Certified Cloud Practitioner</strong>
+        <span>Vencida</span>
+      </li>
+      <li>
+        <strong>Idiomas</strong>
+        <span>Español (nativo) · Inglés</span>
+      </li>
+    </ul>
+  </section>
+</main>
+<footer>© Isaac Parra · <a href="https://isaacparra.com">isaacparra.com</a></footer>
+</body>
+</html>
