@@ -2,14 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Isaac Parra · Software Engineer</title>
 <meta name="description" content="Isaac Parra, Senior Software Engineer en Santiago, Chile. Backend y plataforma con Go, AWS y Kubernetes.">
 <meta property="og:title" content="Isaac Parra · Software Engineer">
 <meta property="og:description" content="Backend y plataformas en Kubernetes y AWS. Santiago, Chile.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://isaacparra.com">
-<link rel="icon" href="static/img/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
@@ -30,6 +28,8 @@
   --accent:#6db3ef; --chip:#1f2f3f;
 }
 *{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--font);-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-underline-offset:3px}
@@ -63,8 +63,6 @@ p{margin:0 0 1rem;max-width:68ch}
 .job ul{margin:0;padding-left:1.1rem}
 .job li{margin-bottom:.4rem;max-width:68ch}
 .job li::marker{color:var(--line)}
-.earlier{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem 1.25rem;margin-top:.5rem}
-.earlier h3{font-size:1rem}
 .earlier dl{display:grid;grid-template-columns:7.5rem 1fr;gap:.35rem 1rem;margin:.75rem 0 0}
 .earlier dt{color:var(--muted);font-size:.9rem}
 .earlier dd{margin:0}
@@ -207,7 +205,7 @@ footer{max-width:52rem;margin:0 auto;padding:1.5rem 1.25rem 2.5rem;border-top:1p
       </li>
       <li>
         <strong>AWS Certified Cloud Practitioner</strong>
-        <span>Vencida</span>
+        <span><a href="https://www.credly.com/badges/fbc105e7-5a63-4024-aef5-b2a7ae799072/linked_in_profile" target="_blank" rel="noopener">Ver certificado</a></span>
       </li>
       <li>
         <strong>Idiomas</strong>
